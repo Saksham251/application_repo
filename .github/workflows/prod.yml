@@ -33,7 +33,7 @@ jobs:
         run: |
           git clone https://github.com/Saksham251/argo-deployment.git
           cd argo-deployment
-          sed -i 's|image: saksham251/application:.*|image: saksham251/application:${{ github.sha }}' manifest.yml
+          sed -i 's|image: saksham251/application:.*|image: saksham251/application:${{ github.sha }}|' manifest.yml
           git config user.name "Github Actions Bot"
           git config user.email "actions@github.com"
           git add .
