@@ -26,4 +26,16 @@ jobs:
           file: Dockerfile
           push: true
           tags: saksham251/application:${{ github.sha }}
-     
+
+      - name: Clone staging-ops repo, update image tags, and push tags
+        env:
+            PAT: ${{ secrets.PAT}}
+        run: |
+          git clone https://github.com/Saksham251/argo-deployment.git
+          cd argo-deployment
+          sed -i 's|image: saksham251/application:.*|image: saksham251/application:${{ github.sha }}' manifest.yml
+          git config user.name "Github Actions Bot"
+          git config user.email "actions@github.com"
+          git add .
+          git commit -m "Update application server image tags to ${{github.sha}}"
+          git push https://${PAT}@github.com/Saksham251/argo-deployment.git main
